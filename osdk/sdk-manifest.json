@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hokorobi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHokorobi",
+  "ontologySha256": "0c79131c631b0bdfabd1a1102357b12f244247d4ed3a98c1d785aa2e73085c34",
+  "ontologyMetadataSha256": "f2034d13bca58e75f604bcde0e4628b3e760efacde0ecb9f27336d1a583715dc",
+  "sdkTreeSha256": "9c4c4bd2e17a80ab61ff08f589f0dd780bfbbcee3ae8c8c123f7a126e99d54eb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "84a05b9d15af7b9653f04acc257f7c8858dc88a872ad9660b96c8d0e2841fd8d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8d112205fc51691354de7781551415699da7f6a8ad3d3e03856d03f6bdb51092"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7d8089f2718a6634334161451ba569185278c58b84084c3483b8da2eac183384"
+    },
+    {
+      "path": "sdk/ontology/actions/emitResilienceObservation.ts",
+      "sha256": "6b44a6059a93a9833b4e411128bd37e4820162d5c7bdf2e43cf63915da2adeb5"
+    },
+    {
+      "path": "sdk/ontology/actions/flagContagionLinchpin.ts",
+      "sha256": "0f4e707d549f32e588c5b9ecc79c26bcf039ddaceee361087b718e86bf1e0397"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestSocialPost.ts",
+      "sha256": "0ce4966524c015f58544f8fb21d2818f7b4701c21b06e77dbe5996f55f713a03"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFinancialEntity.ts",
+      "sha256": "bb0a3f7804121658a1462711bb41a5f9eb2e6734824db2e87ae2877e837fbac5"
+    },
+    {
+      "path": "sdk/ontology/actions/satisfyPublicationGate.ts",
+      "sha256": "d675f41dcaadff2f800cb405f999cd8b3284e4e4291e6a9726b2abfe084702ed"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ba4bf320c680ed409da1eb6a905af31e3b9ff9d173af0be6e5b515fa53edab7f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6e78c4139dfb628cc5ebc034ab569d70eaad75b82bc55b0b7767f4661adeef8a"
+    },
+    {
+      "path": "sdk/ontology/objects/ContagionLinchpin.ts",
+      "sha256": "d5d3dadb2967e6c79db589e28975408c0390080495d4befbc4e4ea5068adea56"
+    },
+    {
+      "path": "sdk/ontology/objects/FinancialEntity.ts",
+      "sha256": "13f69cf1ed702f621d55023ca32fac7e53c4c5ce3fe9f59dcce1897cf89c321a"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicationGate.ts",
+      "sha256": "fe67c5b1fde8e6baf2fd2b02a8f752f86a69da3189aeaeb080be166eab53cf3e"
+    },
+    {
+      "path": "sdk/ontology/objects/ResilienceObservation.ts",
+      "sha256": "2b6d230edacec73c48909efecfccbce0a9b9886652d650f8c59e15d0f3178ff2"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "f10af5ee420d2f84ccf287eb945de39c6d1fec5a6bbe90283704e3f4c620c678"
+    },
+    {
+      "path": "sdk/ontology/objects/SystemicEdge.ts",
+      "sha256": "573c858ca3fa9d015e117089def396515fdae35d9e6ab3ac1aa7d8c7a26cfd87"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
