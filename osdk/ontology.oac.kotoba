@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hokorobi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hokorobisystemicresilience.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hokorobi")
+  (:iri-base "https://itonami.cloud/ns/hokorobi-systemic-resilience#")
+
+  (class :hokorobi-systemic-resilience/ResilienceObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:hokorobi-systemic-resilience/DomainGovernedArtifact])
+    (:primary-key :hokorobi-systemic-resilience/entityId)
+    (:required [:hokorobi-systemic-resilience/entityId :hokorobi-systemic-resilience/observationText :hokorobi-systemic-resilience/confidenceScore :hokorobi-systemic-resilience/isPublished :hokorobi-systemic-resilience/observedAt])
+    (:invariant "confidenceScore must always be in [0.0, 1.0] and isPublished must be false unless all required PublicationGate records are satisfied.")
+    (:meaning "Enforces that no observation constitutes a verdict, solvency assessment, trading signal, or investment advice."))
+
+  (class :hokorobi-systemic-resilience/SystemicEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:hokorobi-systemic-resilience/DomainGovernedArtifact])
+    (:primary-key :hokorobi-systemic-resilience/entityId)
+    (:required [:hokorobi-systemic-resilience/entityId :hokorobi-systemic-resilience/edgeWeight :hokorobi-systemic-resilience/sourceDid :hokorobi-systemic-resilience/targetDid :hokorobi-systemic-resilience/disclosedAt])
+    (:invariant "sourceDid and targetDid must be valid DIDs, and disclosedAt must be a valid timestamp preceding observedAt on any linked ResilienceObservati")
+    (:meaning "Guarantees that every systemic edge traces back to a publicly disclosed source."))
+
+  (class :hokorobi-systemic-resilience/FinancialEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:hokorobi-systemic-resilience/DomainGovernedArtifact])
+    (:primary-key :hokorobi-systemic-resilience/entityId)
+    (:required [:hokorobi-systemic-resilience/entityId :hokorobi-systemic-resilience/entityName :hokorobi-systemic-resilience/entityDid :hokorobi-systemic-resilience/isLinchpin :hokorobi-systemic-resilience/registeredAt])
+    (:invariant "Once isMonitored is true on a ContagionLinchpin, it cannot revert to false without a corresponding PublicationGate audit record.")
+    (:meaning "Ensures linchpin flags are never silently removed without audit."))
+
+  (class :hokorobi-systemic-resilience/ContagionLinchpin
+    (:extends [:kotoba/Resource])
+    (:implements [:hokorobi-systemic-resilience/DomainGovernedArtifact])
+    (:primary-key :hokorobi-systemic-resilience/entityId)
+    (:required [:hokorobi-systemic-resilience/entityId :hokorobi-systemic-resilience/linchpinType :hokorobi-systemic-resilience/contagionRadius :hokorobi-systemic-resilience/isMonitored :hokorobi-systemic-resilience/flaggedAt])
+    (:invariant "For any ResilienceObservation, gates must be satisfied in ascending gateSequence order; no gate may be satisfied before its predecessor.")
+    (:meaning "Enforces that gates are satisfied in sequence and never bypassed."))
+
+  (class :hokorobi-systemic-resilience/PublicationGate
+    (:extends [:kotoba/Resource])
+    (:implements [:hokorobi-systemic-resilience/DomainGovernedArtifact])
+    (:primary-key :hokorobi-systemic-resilience/entityId)
+    (:required [:hokorobi-systemic-resilience/entityId :hokorobi-systemic-resilience/gateType :hokorobi-systemic-resilience/isSatisfied :hokorobi-systemic-resilience/gateSequence :hokorobi-systemic-resilience/satisfiedAt])
+    (:invariant "No two SocialPost records may share the same postAuthorDid and ingestedAt timestamp combination.")
+    (:meaning "Prevents duplicate ingestion of the same social post."))
+
+  (class :hokorobi-systemic-resilience/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:hokorobi-systemic-resilience/DomainGovernedArtifact])
+    (:primary-key :hokorobi-systemic-resilience/entityId)
+    (:required [:hokorobi-systemic-resilience/entityId :hokorobi-systemic-resilience/postContent :hokorobi-systemic-resilience/postAuthorDid :hokorobi-systemic-resilience/isIngested :hokorobi-systemic-resilience/ingestedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A publicly disclosed social media post ingested by Hokorobi for systemic observation."))
+
+  (relation :hokorobi-systemic-resilience/entityHasSystemicEdge
+    (:from :hokorobi-systemic-resilience/FinancialEntity)
+    (:to :hokorobi-systemic-resilience/SystemicEdge)
+    (:foreign-key :hokorobi-systemic-resilience/entityId))
+
+  (relation :hokorobi-systemic-resilience/systemicEdgeYieldsObservation
+    (:from :hokorobi-systemic-resilience/SystemicEdge)
+    (:to :hokorobi-systemic-resilience/ResilienceObservation)
+    (:foreign-key :hokorobi-systemic-resilience/entityId))
+
+  (relation :hokorobi-systemic-resilience/financialEntityIsLinchpin
+    (:from :hokorobi-systemic-resilience/FinancialEntity)
+    (:to :hokorobi-systemic-resilience/ContagionLinchpin)
+    (:foreign-key :hokorobi-systemic-resilience/entityId))
+
+  (relation :hokorobi-systemic-resilience/observationRequiresGate
+    (:from :hokorobi-systemic-resilience/ResilienceObservation)
+    (:to :hokorobi-systemic-resilience/PublicationGate)
+    (:foreign-key :hokorobi-systemic-resilience/entityId))
+
+  (relation :hokorobi-systemic-resilience/socialPostYieldsEdge
+    (:from :hokorobi-systemic-resilience/SocialPost)
+    (:to :hokorobi-systemic-resilience/SystemicEdge)
+    (:foreign-key :hokorobi-systemic-resilience/entityId))
+
+  (action :hokorobi-systemic-resilience/emit-resilience-observation
+    (:target :hokorobi-systemic-resilience/ResilienceObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new resilience observation from ingested systemic edges, enforcing that no verdict is produced."))
+
+  (action :hokorobi-systemic-resilience/flag-contagion-linchpin
+    (:target :hokorobi-systemic-resilience/ContagionLinchpin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a financial entity as a contagion linchpin based on graph analysis of contagion pathways."))
+
+  (action :hokorobi-systemic-resilience/satisfy-publication-gate
+    (:target :hokorobi-systemic-resilience/PublicationGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record that a governance gate has been satisfied for a pending observation, maintaining the audit trail."))
+
+  (action :hokorobi-systemic-resilience/ingest-social-post
+    (:target :hokorobi-systemic-resilience/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a publicly disclosed social media post into the systemic-finance graph for observation."))
+
+  (action :hokorobi-systemic-resilience/register-financial-entity
+    (:target :hokorobi-systemic-resilience/FinancialEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new financial entity into the systemic-finance graph from disclosed sources."))
+
+)
