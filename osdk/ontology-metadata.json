@@ -2,7 +2,7 @@
   "actionTypes": {
     "emit-resilience-observation": {
       "apiName": "emit-resilience-observation",
-      "description": "Create a new resilience observation from ingested systemic edges, enforcing that no verdict is produced.",
+      "description": "Generate and emit a resilience observation from current graph state.",
       "displayName": "Emit Resilience Observation",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceLevel": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
+          "displayName": "ConfidenceLevel",
           "required": true,
           "typeClasses": []
         },
@@ -38,12 +47,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "emittedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "EntityId",
+          "displayName": "EmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -109,12 +118,21 @@
             }
           }
         },
-        "isPublished": {
+        "isPublicationReady": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "IsPublicationReady",
+          "required": false,
+          "typeClasses": []
+        },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +145,21 @@
           "required": true,
           "typeClasses": []
         },
-        "observedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ObservedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "flag-contagion-linchpin": {
       "apiName": "flag-contagion-linchpin",
-      "description": "Mark a financial entity as a contagion linchpin based on graph analysis of contagion pathways.",
+      "description": "Flag an entity or edge as a critical contagion linchpin based on graph analysis.",
       "displayName": "Flag Contagion Linchpin",
       "operations": [
         {
@@ -169,12 +196,21 @@
         }
       ],
       "parameters": {
-        "contagionRadius": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ContagionRadius",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contagionScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ContagionScore",
           "required": true,
           "typeClasses": []
         },
@@ -193,15 +229,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -238,7 +265,7 @@
           },
           "description": "",
           "displayName": "FlaggedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -276,22 +303,58 @@
             }
           }
         },
-        "isMonitored": {
+        "isUnderReview": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMonitored",
+          "displayName": "IsUnderReview",
           "required": true,
           "typeClasses": []
         },
-        "linchpinType": {
+        "linchpinId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LinchpinType",
+          "displayName": "LinchpinId",
           "required": true,
+          "typeClasses": []
+        },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewTier",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +381,7 @@
     },
     "ingest-social-post": {
       "apiName": "ingest-social-post",
-      "description": "Ingest a publicly disclosed social media post into the systemic-finance graph for observation.",
+      "description": "Ingest a publicly disclosed social media post as a signal source for graph analysis.",
       "displayName": "Ingest Social Post",
       "operations": [
         {
@@ -327,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -342,15 +414,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -422,34 +485,61 @@
           },
           "description": "",
           "displayName": "IngestedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "isIngested": {
+        "isProcessed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsIngested",
-          "required": true,
+          "displayName": "IsProcessed",
+          "required": false,
           "typeClasses": []
         },
-        "postAuthorDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostAuthorDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "postContent": {
+        "platformName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostContent",
+          "displayName": "PlatformName",
           "required": true,
+          "typeClasses": []
+        },
+        "postId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostId",
+          "required": true,
+          "typeClasses": []
+        },
+        "rawContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RawContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +566,7 @@
     },
     "register-financial-entity": {
       "apiName": "register-financial-entity",
-      "description": "Register a new financial entity into the systemic-finance graph from disclosed sources.",
+      "description": "Register a new publicly disclosed financial entity into the systemic-finance graph.",
       "displayName": "Register Financial Entity",
       "operations": [
         {
@@ -485,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -492,6 +591,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "edgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EdgeId",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -503,30 +611,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entityDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityDid",
-          "required": true,
-          "typeClasses": []
-        },
         "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityName",
           "required": true,
           "typeClasses": []
         },
@@ -592,21 +682,66 @@
             }
           }
         },
-        "isLinchpin": {
+        "isSystemicallyImportant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLinchpin",
+          "displayName": "IsSystemicallyImportant",
+          "required": false,
+          "typeClasses": []
+        },
+        "jurisdictionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionCode",
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "legalName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LegalName",
+          "required": true,
+          "typeClasses": []
+        },
+        "linchpinId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LinchpinId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "RegistrationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -634,7 +769,7 @@
     },
     "satisfy-publication-gate": {
       "apiName": "satisfy-publication-gate",
-      "description": "Record that a governance gate has been satisfied for a pending observation, maintaining the audit trail.",
+      "description": "Record that a governance gate has been satisfied, enabling downstream publication.",
       "displayName": "Satisfy Publication Gate",
       "operations": [
         {
@@ -643,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -658,15 +802,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -697,12 +832,12 @@
             }
           }
         },
-        "gateSequence": {
+        "gateId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GateSequence",
+          "displayName": "GateId",
           "required": true,
           "typeClasses": []
         },
@@ -759,13 +894,40 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiredApprovals": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RequiredApprovals",
+          "required": false,
+          "typeClasses": []
+        },
         "satisfiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "SatisfiedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hokorobi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContagionLinchpin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,12 +1066,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "entity",
-          "cardinality": "ONE",
-          "displayName": "entity",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FinancialEntity.financial-entity-is-linchpin.ContagionLinchpin",
+          "apiName": "flaggedEntities",
+          "cardinality": "MANY",
+          "displayName": "flaggedEntities",
+          "linkTypeRid": "ri.ContagionLinchpin.linchpin-flags-entity.FinancialEntity",
           "objectTypeApiName": "FinancialEntity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referencingObservations",
+          "cardinality": "ONE",
+          "displayName": "referencingObservations",
+          "foreignKeyPropertyApiName": "observationId",
+          "linkTypeRid": "ri.ResilienceObservation.observation-references-linchpin.ContagionLinchpin",
+          "objectTypeApiName": "ResilienceObservation",
           "status": "ACTIVE"
         }
       ],
@@ -925,7 +1087,7 @@
         "aliases": [],
         "apiName": "ContagionLinchpin",
         "datasources": [],
-        "description": "An entity identified as a critical node in systemic contagion pathways.",
+        "description": "An entity or edge identified as a critical node in systemic contagion pathways.",
         "displayName": "Contagion Linchpin",
         "icon": {
           "color": "#2D72D2",
@@ -933,14 +1095,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "linchpinId",
         "properties": {
-          "contagionRadius": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ContagionRadius",
-            "rid": "ri.ContagionLinchpin.contagionRadius",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContagionLinchpin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contagionScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ContagionScore",
+            "rid": "ri.ContagionLinchpin.contagionScore",
             "status": {
               "type": "active"
             },
@@ -965,18 +1139,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ContagionLinchpin.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ContagionLinchpin.entityId",
             "status": {
               "type": "active"
             },
@@ -1019,24 +1181,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMonitored": {
+          "isUnderReview": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMonitored",
-            "rid": "ri.ContagionLinchpin.isMonitored",
+            "displayName": "IsUnderReview",
+            "rid": "ri.ContagionLinchpin.isUnderReview",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linchpinType": {
+          "linchpinId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LinchpinType",
-            "rid": "ri.ContagionLinchpin.linchpinType",
+            "displayName": "LinchpinId",
+            "rid": "ri.ContagionLinchpin.linchpinId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.ContagionLinchpin.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContagionLinchpin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContagionLinchpin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewTier",
+            "rid": "ri.ContagionLinchpin.reviewTier",
             "status": {
               "type": "active"
             },
@@ -1070,14 +1280,14 @@
         },
         "rid": "ri.ContagionLinchpin",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "linchpinId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FinancialEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1086,19 +1296,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "systemicEdges",
+          "apiName": "outgoingEdges",
           "cardinality": "MANY",
-          "displayName": "systemicEdges",
+          "displayName": "outgoingEdges",
           "linkTypeRid": "ri.FinancialEntity.entity-has-systemic-edge.SystemicEdge",
           "objectTypeApiName": "SystemicEdge",
           "status": "ACTIVE"
         },
         {
-          "apiName": "linchpinRecords",
-          "cardinality": "MANY",
-          "displayName": "linchpinRecords",
-          "linkTypeRid": "ri.FinancialEntity.financial-entity-is-linchpin.ContagionLinchpin",
+          "apiName": "incomingEdges",
+          "cardinality": "ONE",
+          "displayName": "incomingEdges",
+          "foreignKeyPropertyApiName": "edgeId",
+          "linkTypeRid": "ri.SystemicEdge.systemic-edge-connects-entity.FinancialEntity",
+          "objectTypeApiName": "SystemicEdge",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "linchpinFlags",
+          "cardinality": "ONE",
+          "displayName": "linchpinFlags",
+          "foreignKeyPropertyApiName": "linchpinId",
+          "linkTypeRid": "ri.ContagionLinchpin.linchpin-flags-entity.FinancialEntity",
           "objectTypeApiName": "ContagionLinchpin",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hokorobi-systemic-resilience-to-repository-anchor.FinancialEntity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hokorobi-systemic-resilience-to-canonical-parent.FinancialEntity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1106,7 +1344,7 @@
         "aliases": [],
         "apiName": "FinancialEntity",
         "datasources": [],
-        "description": "A financial institution or entity tracked in the systemic-finance graph.",
+        "description": "A publicly disclosed financial institution or entity tracked in the systemic-finance graph.",
         "displayName": "Financial Entity",
         "icon": {
           "color": "#2D72D2",
@@ -1116,12 +1354,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FinancialEntity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.FinancialEntity.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "edgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EdgeId",
+            "rid": "ri.FinancialEntity.edgeId",
             "status": {
               "type": "active"
             },
@@ -1140,36 +1402,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityDid",
-            "rid": "ri.FinancialEntity.entityDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "entityId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "EntityId",
             "rid": "ri.FinancialEntity.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityName",
-            "rid": "ri.FinancialEntity.entityName",
             "status": {
               "type": "active"
             },
@@ -1200,24 +1438,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLinchpin": {
+          "isSystemicallyImportant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLinchpin",
-            "rid": "ri.FinancialEntity.isLinchpin",
+            "displayName": "IsSystemicallyImportant",
+            "rid": "ri.FinancialEntity.isSystemicallyImportant",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "jurisdictionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionCode",
+            "rid": "ri.FinancialEntity.jurisdictionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "legalName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LegalName",
+            "rid": "ri.FinancialEntity.legalName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "linchpinId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LinchpinId",
+            "rid": "ri.FinancialEntity.linchpinId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FinancialEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.FinancialEntity.registeredAt",
+            "displayName": "RegistrationDate",
+            "rid": "ri.FinancialEntity.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FinancialEntity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1258,29 +1556,19 @@
     "PublicationGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "observation",
-          "cardinality": "ONE",
-          "displayName": "observation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResilienceObservation.observation-requires-gate.PublicationGate",
-          "objectTypeApiName": "ResilienceObservation",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "PublicationGate",
         "datasources": [],
-        "description": "A governance gate (Council, operator-DID, sourcing, or audit) that must be satisfied before outward publication.",
+        "description": "A governance gate that must be satisfied before outward publication of observations.",
         "displayName": "Publication Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1288,8 +1576,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "gateId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1314,18 +1614,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PublicationGate.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1338,12 +1626,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateSequence": {
+          "gateId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "GateSequence",
-            "rid": "ri.PublicationGate.gateSequence",
+            "displayName": "GateId",
+            "rid": "ri.PublicationGate.gateId",
             "status": {
               "type": "active"
             },
@@ -1380,6 +1668,42 @@
             },
             "displayName": "IsSatisfied",
             "rid": "ri.PublicationGate.isSatisfied",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredApprovals": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequiredApprovals",
+            "rid": "ri.PublicationGate.requiredApprovals",
             "status": {
               "type": "active"
             },
@@ -1425,14 +1749,14 @@
         },
         "rid": "ri.PublicationGate",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "gateId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ResilienceObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1441,20 +1765,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceEdge",
-          "cardinality": "ONE",
-          "displayName": "sourceEdge",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SystemicEdge.systemic-edge-yields-observation.ResilienceObservation",
-          "objectTypeApiName": "SystemicEdge",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "requiredGates",
+          "apiName": "referencedLinchpins",
           "cardinality": "MANY",
-          "displayName": "requiredGates",
-          "linkTypeRid": "ri.ResilienceObservation.observation-requires-gate.PublicationGate",
-          "objectTypeApiName": "PublicationGate",
+          "displayName": "referencedLinchpins",
+          "linkTypeRid": "ri.ResilienceObservation.observation-references-linchpin.ContagionLinchpin",
+          "objectTypeApiName": "ContagionLinchpin",
           "status": "ACTIVE"
         }
       ],
@@ -1462,7 +1777,7 @@
         "aliases": [],
         "apiName": "ResilienceObservation",
         "datasources": [],
-        "description": "A structured observation about systemic-finance relationships prepared by Hokorobi, never a verdict or solvency assessment.",
+        "description": "A prepared observation about systemic resilience derived from graph analysis.",
         "displayName": "Resilience Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1470,14 +1785,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "observationId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResilienceObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceLevel": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ResilienceObservation.confidenceScore",
+            "displayName": "ConfidenceLevel",
+            "rid": "ri.ResilienceObservation.confidenceLevel",
             "status": {
               "type": "active"
             },
@@ -1508,12 +1835,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "emittedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EntityId",
-            "rid": "ri.ResilienceObservation.entityId",
+            "displayName": "EmittedAt",
+            "rid": "ri.ResilienceObservation.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1544,12 +1871,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isPublicationReady": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.ResilienceObservation.isPublished",
+            "displayName": "IsPublicationReady",
+            "rid": "ri.ResilienceObservation.isPublicationReady",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.ResilienceObservation.observationId",
             "status": {
               "type": "active"
             },
@@ -1568,12 +1907,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ObservedAt",
-            "rid": "ri.ResilienceObservation.observedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResilienceObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResilienceObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1607,14 +1958,14 @@
         },
         "rid": "ri.ResilienceObservation",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "observationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1623,10 +1974,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "derivedEdges",
+          "apiName": "informedEdges",
           "cardinality": "MANY",
-          "displayName": "derivedEdges",
-          "linkTypeRid": "ri.SocialPost.social-post-yields-edge.SystemicEdge",
+          "displayName": "informedEdges",
+          "linkTypeRid": "ri.SocialPost.social-post-informs-edge.SystemicEdge",
           "objectTypeApiName": "SystemicEdge",
           "status": "ACTIVE"
         }
@@ -1635,7 +1986,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A publicly disclosed social media post ingested by Hokorobi for systemic observation.",
+        "description": "An ingested publicly disclosed social media post used as a signal source.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1643,8 +1994,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "postId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1663,18 +2026,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialPost.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SocialPost.entityId",
             "status": {
               "type": "active"
             },
@@ -1717,36 +2068,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isIngested": {
+          "isProcessed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsIngested",
-            "rid": "ri.SocialPost.isIngested",
+            "displayName": "IsProcessed",
+            "rid": "ri.SocialPost.isProcessed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postAuthorDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostAuthorDid",
-            "rid": "ri.SocialPost.postAuthorDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postContent": {
+          "platformName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostContent",
-            "rid": "ri.SocialPost.postContent",
+            "displayName": "PlatformName",
+            "rid": "ri.SocialPost.platformName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostId",
+            "rid": "ri.SocialPost.postId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rawContent": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RawContent",
+            "rid": "ri.SocialPost.rawContent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1780,14 +2167,14 @@
         },
         "rid": "ri.SocialPost",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "postId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SystemicEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1805,19 +2192,19 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "observations",
+          "apiName": "targetEntity",
           "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.SystemicEdge.systemic-edge-yields-observation.ResilienceObservation",
-          "objectTypeApiName": "ResilienceObservation",
+          "displayName": "targetEntity",
+          "linkTypeRid": "ri.SystemicEdge.systemic-edge-connects-entity.FinancialEntity",
+          "objectTypeApiName": "FinancialEntity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourcePost",
+          "apiName": "informingPost",
           "cardinality": "ONE",
-          "displayName": "sourcePost",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.social-post-yields-edge.SystemicEdge",
+          "displayName": "informingPost",
+          "foreignKeyPropertyApiName": "postId",
+          "linkTypeRid": "ri.SocialPost.social-post-informs-edge.SystemicEdge",
           "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
@@ -1826,7 +2213,7 @@
         "aliases": [],
         "apiName": "SystemicEdge",
         "datasources": [],
-        "description": "A publicly disclosed relationship between two financial entities in the systemic-finance graph.",
+        "description": "A directed relationship between two financial entities representing interconnection risk.",
         "displayName": "Systemic Edge",
         "icon": {
           "color": "#2D72D2",
@@ -1834,8 +2221,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "edgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SystemicEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1848,12 +2247,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disclosedAt": {
+          "edgeId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DisclosedAt",
-            "rid": "ri.SystemicEdge.disclosedAt",
+            "displayName": "EdgeId",
+            "rid": "ri.SystemicEdge.edgeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "edgeType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EdgeType",
+            "rid": "ri.SystemicEdge.edgeType",
             "status": {
               "type": "active"
             },
@@ -1920,24 +2331,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceDid": {
+          "isVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SourceDid",
-            "rid": "ri.SystemicEdge.sourceDid",
+            "displayName": "IsVerified",
+            "rid": "ri.SystemicEdge.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetDid",
-            "rid": "ri.SystemicEdge.targetDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SystemicEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostId",
+            "rid": "ri.SystemicEdge.postId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SystemicEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceDisclosureDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SourceDisclosureDate",
+            "rid": "ri.SystemicEdge.sourceDisclosureDate",
             "status": {
               "type": "active"
             },
@@ -1971,57 +2418,179 @@
         },
         "rid": "ri.SystemicEdge",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "edgeId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hokorobiSystemicResilienceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hokorobiSystemicResilienceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hokorobi-systemic-resilience-to-repository-anchor.FinancialEntity",
+          "objectTypeApiName": "FinancialEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hokorobiSystemicResilienceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hokorobiSystemicResilienceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hokorobi-systemic-resilience-to-canonical-parent.FinancialEntity",
+          "objectTypeApiName": "FinancialEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHokorobi",
-    "description": "Ontology for mapping publicly disclosed systemic-finance relationships and preparing resilience observations within the Tamaki artificial organism's governance gates.",
+    "description": "Ontology for mapping publicly disclosed systemic-finance relationships, tracking contagion linchpins, and preparing resilience observations behind governance gates.",
     "displayName": "Hokorobi Systemic Resilience Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hokorobi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

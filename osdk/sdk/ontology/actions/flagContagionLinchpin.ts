@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagContagionLinchpin {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contagionRadius: {
-      displayName: 'ContagionRadius';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contagionScore: {
+      displayName: 'ContagionScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,12 +35,6 @@ export namespace flagContagionLinchpin {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -44,7 +44,7 @@ export namespace flagContagionLinchpin {
     flaggedAt: {
       displayName: 'FlaggedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -53,16 +53,40 @@ export namespace flagContagionLinchpin {
       nullable: false;
       type: 'string';
     };
-    isMonitored: {
-      displayName: 'IsMonitored';
+    isUnderReview: {
+      displayName: 'IsUnderReview';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    linchpinType: {
-      displayName: 'LinchpinType';
+    linchpinId: {
+      displayName: 'LinchpinId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    observationId: {
+      displayName: 'ObservationId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewTier: {
+      displayName: 'ReviewTier';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +104,34 @@ export namespace flagContagionLinchpin {
   };
 
   /**
-   * Mark a financial entity as a contagion linchpin based on graph analysis of contagion pathways.
+   * Flag an entity or edge as a critical contagion linchpin based on graph analysis.
    */
   export interface Params {
-    readonly contagionRadius: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contagionScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flaggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly flaggedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMonitored: ActionParam.PrimitiveType<'boolean'>;
+    readonly isUnderReview: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly linchpinType: ActionParam.PrimitiveType<'string'>;
+    readonly linchpinId: ActionParam.PrimitiveType<'string'>;
+
+    readonly observationId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewTier?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace flagContagionLinchpin {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a financial entity as a contagion linchpin based on graph analysis of contagion pathways.
+     * Flag an entity or edge as a critical contagion linchpin based on graph analysis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagContagionLinchpin.Params,
@@ -124,28 +156,32 @@ export namespace flagContagionLinchpin {
 }
 
 /**
- * Mark a financial entity as a contagion linchpin based on graph analysis of contagion pathways.
+ * Flag an entity or edge as a critical contagion linchpin based on graph analysis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} contagionRadius
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} contagionScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [flaggedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} flaggedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMonitored
- * @param {ActionParam.PrimitiveType<"string">} linchpinType
+ * @param {ActionParam.PrimitiveType<"boolean">} isUnderReview
+ * @param {ActionParam.PrimitiveType<"string">} linchpinId
+ * @param {ActionParam.PrimitiveType<"string">} [observationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewTier]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagContagionLinchpin extends ActionDefinition<flagContagionLinchpin.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagContagionLinchpin';
-    description: 'Mark a financial entity as a contagion linchpin based on graph analysis of contagion pathways.';
+    description: 'Flag an entity or edge as a critical contagion linchpin based on graph analysis.';
     displayName: 'Flag Contagion Linchpin';
     modifiedEntities: {
       ContagionLinchpin: {

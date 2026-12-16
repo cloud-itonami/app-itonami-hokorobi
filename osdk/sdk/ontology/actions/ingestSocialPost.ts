@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestSocialPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace ingestSocialPost {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -44,25 +44,43 @@ export namespace ingestSocialPost {
     ingestedAt: {
       displayName: 'IngestedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    isIngested: {
-      displayName: 'IsIngested';
+    isProcessed: {
+      displayName: 'IsProcessed';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    postAuthorDid: {
-      displayName: 'PostAuthorDid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    platformName: {
+      displayName: 'PlatformName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    postContent: {
-      displayName: 'PostContent';
+    postId: {
+      displayName: 'PostId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    rawContent: {
+      displayName: 'RawContent';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace ingestSocialPost {
   };
 
   /**
-   * Ingest a publicly disclosed social media post into the systemic-finance graph for observation.
+   * Ingest a publicly disclosed social media post as a signal source for graph analysis.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isIngested: ActionParam.PrimitiveType<'boolean'>;
+    readonly isProcessed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly postAuthorDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly postContent: ActionParam.PrimitiveType<'string'>;
+    readonly platformName: ActionParam.PrimitiveType<'string'>;
+
+    readonly postId: ActionParam.PrimitiveType<'string'>;
+
+    readonly rawContent: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace ingestSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a publicly disclosed social media post into the systemic-finance graph for observation.
+     * Ingest a publicly disclosed social media post as a signal source for graph analysis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestSocialPost.Params,
@@ -124,28 +148,31 @@ export namespace ingestSocialPost {
 }
 
 /**
- * Ingest a publicly disclosed social media post into the systemic-finance graph for observation.
+ * Ingest a publicly disclosed social media post as a signal source for graph analysis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} isIngested
- * @param {ActionParam.PrimitiveType<"string">} postAuthorDid
- * @param {ActionParam.PrimitiveType<"string">} postContent
+ * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isProcessed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} platformName
+ * @param {ActionParam.PrimitiveType<"string">} postId
+ * @param {ActionParam.PrimitiveType<"string">} rawContent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestSocialPost extends ActionDefinition<ingestSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestSocialPost';
-    description: 'Ingest a publicly disclosed social media post into the systemic-finance graph for observation.';
+    description: 'Ingest a publicly disclosed social media post as a signal source for graph analysis.';
     displayName: 'Ingest Social Post';
     modifiedEntities: {
       SocialPost: {

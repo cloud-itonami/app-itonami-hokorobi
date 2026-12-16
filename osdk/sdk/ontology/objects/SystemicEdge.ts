@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FinancialEntity } from './FinancialEntity.js';
-import type { ResilienceObservation } from './ResilienceObservation.js';
 import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,25 +18,36 @@ import type {
 
 export namespace SystemicEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclosedAt'
+    | 'edgeId'
+    | 'edgeType'
     | 'edgeWeight'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sourceDid'
-    | 'targetDid'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'postId'
+    | 'repositoryAnchorId'
+    | 'sourceDisclosureDate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observations: ResilienceObservation.ObjectSet;
+    readonly informingPost: $SingleLinkAccessor<SocialPost>;
     readonly sourceEntity: $SingleLinkAccessor<FinancialEntity>;
-    readonly sourcePost: $SingleLinkAccessor<SocialPost>;
+    readonly targetEntity: FinancialEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,9 +57,15 @@ export namespace SystemicEdge {
     /**
      *   property status: active
      *
-     *   display name: 'DisclosedAt'
+     *   display name: 'EdgeId'
      */
-    readonly disclosedAt: $PropType['timestamp'] | undefined;
+    readonly edgeId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EdgeType'
+     */
+    readonly edgeType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,7 +83,7 @@ export namespace SystemicEdge {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +99,33 @@ export namespace SystemicEdge {
     /**
      *   property status: active
      *
-     *   display name: 'SourceDid'
+     *   display name: 'IsVerified'
      */
-    readonly sourceDid: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostId'
+     */
+    readonly postId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceDisclosureDate'
+     */
+    readonly sourceDisclosureDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -125,16 +159,16 @@ export interface SystemicEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SystemicEdge';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'edgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SystemicEdge.ObjectSet;
     props: SystemicEdge.Props;
     linksType: SystemicEdge.Links;
     strictProps: SystemicEdge.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'edgeId';
     apiName: 'SystemicEdge';
-    description: 'A publicly disclosed relationship between two financial entities in the systemic-finance graph.';
+    description: 'A directed relationship between two financial entities representing interconnection risk.';
     displayName: 'Systemic Edge';
     icon: {
       type: 'blueprint';
@@ -143,20 +177,26 @@ export interface SystemicEdge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<ResilienceObservation, true>;
+      informingPost: $ObjectMetadata.Link<SocialPost, false>;
       sourceEntity: $ObjectMetadata.Link<FinancialEntity, false>;
-      sourcePost: $ObjectMetadata.Link<SocialPost, false>;
+      targetEntity: $ObjectMetadata.Link<FinancialEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'edgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +206,15 @@ export interface SystemicEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisclosedAt'
+       *   display name: 'EdgeId'
        */
-      disclosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      edgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EdgeType'
+       */
+      edgeType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,7 +232,7 @@ export interface SystemicEdge extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +248,33 @@ export interface SystemicEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceDid'
+       *   display name: 'IsVerified'
        */
-      sourceDid: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetDid'
+       *   display name: 'OntologyVerificationState'
        */
-      targetDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostId'
+       */
+      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceDisclosureDate'
+       */
+      sourceDisclosureDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,7 +290,7 @@ export interface SystemicEdge extends $ObjectTypeDefinition {
     };
     rid: 'ri.SystemicEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'edgeId';
     type: 'object';
     visibility: undefined;
   };
@@ -236,7 +300,7 @@ export const SystemicEdge = {
   type: 'object',
   apiName: 'SystemicEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'edgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SystemicEdge',

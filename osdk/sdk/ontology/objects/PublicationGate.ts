@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResilienceObservation } from './ResilienceObservation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +16,30 @@ import type {
 
 export namespace PublicationGate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'gateSequence'
+    | 'gateId'
     | 'gateType'
     | 'governanceStatus'
     | 'isSatisfied'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiredApprovals'
     | 'satisfiedAt'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly observation: $SingleLinkAccessor<ResilienceObservation>;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +55,15 @@ export namespace PublicationGate {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateSequence'
+     *   display name: 'GateId'
      */
-    readonly gateSequence: $PropType['integer'] | undefined;
+    readonly gateId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,6 +82,24 @@ export namespace PublicationGate {
      *   display name: 'IsSatisfied'
      */
     readonly isSatisfied: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiredApprovals'
+     */
+    readonly requiredApprovals: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +139,16 @@ export interface PublicationGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublicationGate';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'gateId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublicationGate.ObjectSet;
     props: PublicationGate.Props;
     linksType: PublicationGate.Links;
     strictProps: PublicationGate.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'gateId';
     apiName: 'PublicationGate';
-    description: 'A governance gate (Council, operator-DID, sourcing, or audit) that must be satisfied before outward publication.';
+    description: 'A governance gate that must be satisfied before outward publication of observations.';
     displayName: 'Publication Gate';
     icon: {
       type: 'blueprint';
@@ -139,18 +157,22 @@ export interface PublicationGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      observation: $ObjectMetadata.Link<ResilienceObservation, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'gateId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,21 +188,15 @@ export interface PublicationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateSequence'
+       *   display name: 'GateId'
        */
-      gateSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +218,24 @@ export interface PublicationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiredApprovals'
+       */
+      requiredApprovals: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SatisfiedAt'
        */
       satisfiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -220,7 +254,7 @@ export interface PublicationGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.PublicationGate';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'gateId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +264,7 @@ export const PublicationGate = {
   type: 'object',
   apiName: 'PublicationGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'gateId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublicationGate',

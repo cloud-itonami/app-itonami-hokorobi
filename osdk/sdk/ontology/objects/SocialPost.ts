@@ -17,23 +17,32 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ingestedAt'
-    | 'isIngested'
-    | 'postAuthorDid'
-    | 'postContent'
+    | 'isProcessed'
+    | 'ontologyVerificationState'
+    | 'platformName'
+    | 'postId'
+    | 'rawContent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly derivedEdges: SystemicEdge.ObjectSet;
+    readonly informedEdges: SystemicEdge.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +55,6 @@ export namespace SocialPost {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +76,39 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'IsIngested'
+     *   display name: 'IsProcessed'
      */
-    readonly isIngested: $PropType['boolean'] | undefined;
+    readonly isProcessed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostAuthorDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly postAuthorDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostContent'
+     *   display name: 'PlatformName'
      */
-    readonly postContent: $PropType['string'] | undefined;
+    readonly platformName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostId'
+     */
+    readonly postId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RawContent'
+     */
+    readonly rawContent: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface SocialPost extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialPost';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'postId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialPost.ObjectSet;
     props: SocialPost.Props;
     linksType: SocialPost.Links;
     strictProps: SocialPost.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'postId';
     apiName: 'SocialPost';
-    description: 'A publicly disclosed social media post ingested by Hokorobi for systemic observation.';
+    description: 'An ingested publicly disclosed social media post used as a signal source.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedEdges: $ObjectMetadata.Link<SystemicEdge, true>;
+      informedEdges: $ObjectMetadata.Link<SystemicEdge, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'postId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +190,6 @@ export interface SocialPost extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +211,39 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsIngested'
+       *   display name: 'IsProcessed'
        */
-      isIngested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isProcessed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostAuthorDid'
+       *   display name: 'OntologyVerificationState'
        */
-      postAuthorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostContent'
+       *   display name: 'PlatformName'
        */
-      postContent: $PropertyDef<'string', 'nullable', 'single'>;
+      platformName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostId'
+       */
+      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RawContent'
+       */
+      rawContent: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialPost';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'postId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const SocialPost = {
   type: 'object',
   apiName: 'SocialPost',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'postId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialPost',

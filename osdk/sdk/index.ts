@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ContagionLinchpin,
   FinancialEntity,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PublicationGate,
   ResilienceObservation,
   SocialPost,
