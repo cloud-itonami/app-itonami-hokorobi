@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hokorobi-v1",
   "ontologyApiName": "cloudItonamiAppItonamiHokorobi",
-  "ontologySha256": "0c79131c631b0bdfabd1a1102357b12f244247d4ed3a98c1d785aa2e73085c34",
-  "ontologyMetadataSha256": "f2034d13bca58e75f604bcde0e4628b3e760efacde0ecb9f27336d1a583715dc",
-  "sdkTreeSha256": "9c4c4bd2e17a80ab61ff08f589f0dd780bfbbcee3ae8c8c123f7a126e99d54eb",
-  "fileCount": 19,
+  "ontologySha256": "b6a9860a96b85e06e05b298a52bca24281ce3dfa6b32b15814368893966a34df",
+  "ontologyMetadataSha256": "c92525c0333a1d304e8674521de2e19117ce499848a85320379ad6fdf2756d57",
+  "sdkTreeSha256": "95a0e068babb5b1044471068e958ac98c5348e2ece3f48c9b4cae4c516d9a08b",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "8d112205fc51691354de7781551415699da7f6a8ad3d3e03856d03f6bdb51092"
+      "sha256": "19efc81cf547050d2bb17aaed3d061a96ac65d38460ff09c5d903c25dfa9d29e"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/emitResilienceObservation.ts",
-      "sha256": "6b44a6059a93a9833b4e411128bd37e4820162d5c7bdf2e43cf63915da2adeb5"
+      "sha256": "a3b515c48c4ca0b5bf282e028342031c8988c199023bfb07a44741e569b7d7bf"
     },
     {
       "path": "sdk/ontology/actions/flagContagionLinchpin.ts",
-      "sha256": "0f4e707d549f32e588c5b9ecc79c26bcf039ddaceee361087b718e86bf1e0397"
+      "sha256": "895e7166c8f19f10c2d78d1903d11d6b735c9a5198048ab59daca1e57fa3efb4"
     },
     {
       "path": "sdk/ontology/actions/ingestSocialPost.ts",
-      "sha256": "0ce4966524c015f58544f8fb21d2818f7b4701c21b06e77dbe5996f55f713a03"
+      "sha256": "7081969702cdf5a2fedd5ca9aa33041881ab9ad430ecb80b2d57ae27f7c4e21b"
     },
     {
       "path": "sdk/ontology/actions/registerFinancialEntity.ts",
-      "sha256": "bb0a3f7804121658a1462711bb41a5f9eb2e6734824db2e87ae2877e837fbac5"
+      "sha256": "732874264c032757b4c90ced39d323eadda32df3dfbc791834e422c2e2f4e521"
     },
     {
       "path": "sdk/ontology/actions/satisfyPublicationGate.ts",
-      "sha256": "d675f41dcaadff2f800cb405f999cd8b3284e4e4291e6a9726b2abfe084702ed"
+      "sha256": "7ce2583c9705f32da999099b2c7495ffb7282bbc6b5cc8324235dc49662db55e"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "ba4bf320c680ed409da1eb6a905af31e3b9ff9d173af0be6e5b515fa53edab7f"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "6e78c4139dfb628cc5ebc034ab569d70eaad75b82bc55b0b7767f4661adeef8a"
+      "sha256": "aa6eb21827552e89d25875ae1655754828ab52b775aa60ed25267522dae1ef1f"
     },
     {
       "path": "sdk/ontology/objects/ContagionLinchpin.ts",
-      "sha256": "d5d3dadb2967e6c79db589e28975408c0390080495d4befbc4e4ea5068adea56"
+      "sha256": "e5d085d87440ba3488417edbb4aef6643142d18e8ffc0ef4546f5c6fd21b916d"
     },
     {
       "path": "sdk/ontology/objects/FinancialEntity.ts",
-      "sha256": "13f69cf1ed702f621d55023ca32fac7e53c4c5ce3fe9f59dcce1897cf89c321a"
+      "sha256": "a475b015ceadb470a1557e5f0dc4734c57d42cf3c54fbcbf3645c13ec2bd6e2f"
     },
     {
       "path": "sdk/ontology/objects/PublicationGate.ts",
-      "sha256": "fe67c5b1fde8e6baf2fd2b02a8f752f86a69da3189aeaeb080be166eab53cf3e"
+      "sha256": "9addce77b525fb6936f002caa640f05830b576bad8d4a88f1bd65351d41f095a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "8dc92c18cea630c18098a090f25fa2de58b4d2c7128cc617830ca9739b404472"
     },
     {
       "path": "sdk/ontology/objects/ResilienceObservation.ts",
-      "sha256": "2b6d230edacec73c48909efecfccbce0a9b9886652d650f8c59e15d0f3178ff2"
+      "sha256": "a22e0eb4c51512970ef15e3089dd9b13a93337b8063537c21967db28e5d4b18d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "c272fa0b41bbe9eca2035e5fe5f2ebc7b8940e3264bca7e9d8c57d69172847f1"
     },
     {
       "path": "sdk/ontology/objects/SocialPost.ts",
-      "sha256": "f10af5ee420d2f84ccf287eb945de39c6d1fec5a6bbe90283704e3f4c620c678"
+      "sha256": "656a850800294422e9f3f05cd60de02a114204b069062e3de6ef0b0cb6ffb4b3"
     },
     {
       "path": "sdk/ontology/objects/SystemicEdge.ts",
-      "sha256": "573c858ca3fa9d015e117089def396515fdae35d9e6ab3ac1aa7d8c7a26cfd87"
+      "sha256": "61b56542bb8e1a1a368dcb80eb21ba6c1d1fd002b724135a1b7cb7142db7ef14"
     },
     {
       "path": "sdk/ontology/queries.ts",

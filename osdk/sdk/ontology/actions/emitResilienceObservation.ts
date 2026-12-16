@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitResilienceObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceLevel: {
+      displayName: 'ConfidenceLevel';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -29,11 +35,11 @@ export namespace emitResilienceObservation {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    emittedAt: {
+      displayName: 'EmittedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,11 +53,17 @@ export namespace emitResilienceObservation {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isPublicationReady: {
+      displayName: 'IsPublicationReady';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    observationId: {
+      displayName: 'ObservationId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     observationText: {
       displayName: 'ObservationText';
@@ -59,11 +71,17 @@ export namespace emitResilienceObservation {
       nullable: false;
       type: 'string';
     };
-    observedAt: {
-      displayName: 'ObservedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace emitResilienceObservation {
   };
 
   /**
-   * Create a new resilience observation from ingested systemic edges, enforcing that no verdict is produced.
+   * Generate and emit a resilience observation from current graph state.
    */
   export interface Params {
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceLevel: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly emittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPublicationReady?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly observationId: ActionParam.PrimitiveType<'string'>;
 
     readonly observationText: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace emitResilienceObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new resilience observation from ingested systemic edges, enforcing that no verdict is produced.
+     * Generate and emit a resilience observation from current graph state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitResilienceObservation.Params,
@@ -124,28 +148,31 @@ export namespace emitResilienceObservation {
 }
 
 /**
- * Create a new resilience observation from ingested systemic edges, enforcing that no verdict is produced.
+ * Generate and emit a resilience observation from current graph state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} emittedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublicationReady]
+ * @param {ActionParam.PrimitiveType<"string">} observationId
  * @param {ActionParam.PrimitiveType<"string">} observationText
- * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitResilienceObservation extends ActionDefinition<emitResilienceObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitResilienceObservation';
-    description: 'Create a new resilience observation from ingested systemic edges, enforcing that no verdict is produced.';
+    description: 'Generate and emit a resilience observation from current graph state.';
     displayName: 'Emit Resilience Observation';
     modifiedEntities: {
       ResilienceObservation: {

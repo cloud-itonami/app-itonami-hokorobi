@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SystemicEdge } from './SystemicEdge.js';
 import type { ContagionLinchpin } from './ContagionLinchpin.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +20,38 @@ import type {
 
 export namespace FinancialEntity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'edgeId'
     | 'egressPermitted'
-    | 'entityDid'
     | 'entityId'
-    | 'entityName'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLinchpin'
-    | 'registeredAt'
+    | 'isSystemicallyImportant'
+    | 'jurisdictionCode'
+    | 'legalName'
+    | 'linchpinId'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly linchpinRecords: ContagionLinchpin.ObjectSet;
-    readonly systemicEdges: SystemicEdge.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly incomingEdges: $SingleLinkAccessor<SystemicEdge>;
+    readonly linchpinFlags: $SingleLinkAccessor<ContagionLinchpin>;
+    readonly outgoingEdges: SystemicEdge.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,27 +61,21 @@ export namespace FinancialEntity {
     /**
      *   property status: active
      *
+     *   display name: 'EdgeId'
+     */
+    readonly edgeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityDid'
-     */
-    readonly entityDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityName'
-     */
-    readonly entityName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +91,45 @@ export namespace FinancialEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsLinchpin'
+     *   display name: 'IsSystemicallyImportant'
      */
-    readonly isLinchpin: $PropType['boolean'] | undefined;
+    readonly isSystemicallyImportant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'JurisdictionCode'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly jurisdictionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LegalName'
+     */
+    readonly legalName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LinchpinId'
+     */
+    readonly linchpinId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +172,7 @@ export interface FinancialEntity extends $ObjectTypeDefinition {
     strictProps: FinancialEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FinancialEntity';
-    description: 'A financial institution or entity tracked in the systemic-finance graph.';
+    description: 'A publicly disclosed financial institution or entity tracked in the systemic-finance graph.';
     displayName: 'Financial Entity';
     icon: {
       type: 'blueprint';
@@ -141,19 +181,28 @@ export interface FinancialEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linchpinRecords: $ObjectMetadata.Link<ContagionLinchpin, true>;
-      systemicEdges: $ObjectMetadata.Link<SystemicEdge, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      incomingEdges: $ObjectMetadata.Link<SystemicEdge, false>;
+      linchpinFlags: $ObjectMetadata.Link<ContagionLinchpin, false>;
+      outgoingEdges: $ObjectMetadata.Link<SystemicEdge, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,27 +212,21 @@ export interface FinancialEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EdgeId'
+       */
+      edgeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityDid'
-       */
-      entityDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityName'
-       */
-      entityName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +242,45 @@ export interface FinancialEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLinchpin'
+       *   display name: 'IsSystemicallyImportant'
        */
-      isLinchpin: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSystemicallyImportant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'JurisdictionCode'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LegalName'
+       */
+      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LinchpinId'
+       */
+      linchpinId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

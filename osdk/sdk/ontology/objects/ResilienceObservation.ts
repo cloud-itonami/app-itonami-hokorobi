@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SystemicEdge } from './SystemicEdge.js';
-import type { PublicationGate } from './PublicationGate.js';
+import type { ContagionLinchpin } from './ContagionLinchpin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,38 @@ import type {
 
 export namespace ResilienceObservation {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'confidenceLevel'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'emittedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'isPublicationReady'
+    | 'observationId'
     | 'observationText'
-    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requiredGates: PublicationGate.ObjectSet;
-    readonly sourceEdge: $SingleLinkAccessor<SystemicEdge>;
+    readonly referencedLinchpins: ContagionLinchpin.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceLevel'
+     */
+    readonly confidenceLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +64,9 @@ export namespace ResilienceObservation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EmittedAt'
      */
-    readonly entityId: $PropType['string'];
+    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +82,15 @@ export namespace ResilienceObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsPublicationReady'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isPublicationReady: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObservationId'
+     */
+    readonly observationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,9 +100,15 @@ export namespace ResilienceObservation {
     /**
      *   property status: active
      *
-     *   display name: 'ObservedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +142,16 @@ export interface ResilienceObservation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ResilienceObservation';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'observationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ResilienceObservation.ObjectSet;
     props: ResilienceObservation.Props;
     linksType: ResilienceObservation.Links;
     strictProps: ResilienceObservation.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'observationId';
     apiName: 'ResilienceObservation';
-    description: 'A structured observation about systemic-finance relationships prepared by Hokorobi, never a verdict or solvency assessment.';
+    description: 'A prepared observation about systemic resilience derived from graph analysis.';
     displayName: 'Resilience Observation';
     icon: {
       type: 'blueprint';
@@ -141,25 +160,30 @@ export interface ResilienceObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requiredGates: $ObjectMetadata.Link<PublicationGate, true>;
-      sourceEdge: $ObjectMetadata.Link<SystemicEdge, false>;
+      referencedLinchpins: $ObjectMetadata.Link<ContagionLinchpin, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'observationId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceLevel'
+       */
+      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,9 +199,9 @@ export interface ResilienceObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EmittedAt'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +217,15 @@ export interface ResilienceObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsPublicationReady'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublicationReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObservationId'
+       */
+      observationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +235,15 @@ export interface ResilienceObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +259,7 @@ export interface ResilienceObservation extends $ObjectTypeDefinition {
     };
     rid: 'ri.ResilienceObservation';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'observationId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +269,7 @@ export const ResilienceObservation = {
   type: 'object',
   apiName: 'ResilienceObservation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'observationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ResilienceObservation',
